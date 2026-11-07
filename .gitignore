@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+server.log
+data/issues/*.json
+data/renders/*.png
+data/exports/
+*.log

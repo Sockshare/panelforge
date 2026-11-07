@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PanelForge — Studio Ghibli &amp; AI Comic Book Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Multi-Row Responsive Top Studio Header Bar (Never Clips or Overlaps) -->
+  <header class="studio-header">
+    <div class="header-left-cluster">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">🎨</div>
+        <div class="brand-titles">
+          <div class="brand-title-row">
+            <h1 class="brand-title">PANELFORGE</h1>
+            <span class="brand-tag">AI COMIC BOOK STUDIO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Selectors: Active Comic Book, Art Style, Page Layout -->
+      <div class="header-selectors-bar">
+        <div class="header-pill-control" title="Switch Active Comic Book">
+          <span class="pill-label">📚 Comic:</span>
+          <select id="header-issue-select" class="header-select header-select-wide" aria-label="Active Comic Story"></select>
+        </div>
+
+        <div class="header-pill-control" title="Switch Comic Art Style">
+          <span class="pill-label">🎨 Style:</span>
+          <select id="header-style-select" class="header-select" aria-label="Comic Art Style"></select>
+        </div>
+
+        <div class="header-pill-control" title="Switch Page Panel Grid Layout">
+          <span class="pill-label">📐 Layout:</span>
+          <select id="page-layout-select" class="header-select" aria-label="Page Layout Grid"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Studio Action Buttons -->
+    <div class="header-actions">
+      <button id="btn-toggle-creator-bar" class="btn btn-primary" type="button" title="Toggle Inline Comic Book Creator &amp; AI Art Bar">
+        📖 Create Comic Book
+      </button>
+      <button id="btn-open-story-modal" class="btn btn-secondary" type="button" title="Open Full AI Story Generator &amp; Saved Comic Library">
+        📚 Library &amp; Studio
+      </button>
+      <button id="btn-open-cast-modal" class="btn btn-secondary" type="button" title="Inspect Studio Ghibli Painted Cast &amp; Character Portraits">
+        🎭 Cast
+      </button>
+      <button id="btn-directors-cut" class="btn btn-accent" type="button" title="Open Panel Director Inspector Drawer">
+        🎬 Panel Director
+      </button>
+      <button id="btn-export-png" class="btn btn-ghost" type="button" title="Download High-Res Composite Page PNG">
+        🖼️ Page PNG
+      </button>
+      <button id="btn-export-html" class="btn btn-ghost" type="button" title="Export Printable Multi-Page Comic Issue (HTML/PDF)">
+        ⬇ Export Book
+      </button>
+      <button id="btn-sfx-audio" class="btn btn-icon active-audio" type="button" title="Toggle Web Audio Synthesized Comic SFX">
+        🔊
+      </button>
+      <button id="btn-open-settings" class="btn btn-icon" type="button" title="Configure AI Engine (Ollama / Gemini / OpenAI)">
+        ⚙️
+      </button>
+    </div>
+  </header>
+
+  <!-- Zen Comic Studio Main Workspace -->
+  <main class="zen-studio-main">
+    <section class="zen-center-stage">
+      <!-- Top Comic Book Creator & On-The-Fly AI Artwork Bar -->
+      <div id="comic-creator-bar" class="comic-creator-bar" role="region" aria-label="Comic Book Creator and AI Artwork Generator">
+        <div class="creator-bar-inputs">
+          <div class="creator-field creator-field-title">
+            <label class="creator-label" for="quick-comic-title">📖 New Comic Book Title</label>
+            <input id="quick-comic-title" class="creator-input" type="text" placeholder="e.g., CHRONICLES OF THE FLOATING CITADEL" value="CHRONICLES OF THE FLOATING CITADEL" />
+          </div>
+          <div class="creator-field creator-field-premise">
+            <label class="creator-label" for="quick-comic-premise">✨ Story Premise &amp; AI Artwork Prompt</label>
+            <input id="quick-comic-premise" class="creator-input" type="text" placeholder="Describe your comic book story and visual world..." value="Captain Aria and Milo discover a bioluminescent sky-whale sanctuary guarded by ancient clockwork knights above the sea of clouds." />
+          </div>
+          <div class="creator-field creator-field-pages">
+            <label class="creator-label" for="quick-comic-pages">📄 Pages</label>
+            <select id="quick-comic-pages" class="creator-select" aria-label="Number of Comic Pages">
+              <option value="1">1 Page</option>
+              <option value="2" selected>2 Pages</option>
+              <option value="3">3 Pages</option>
+              <option value="4">4 Pages</option>
+              <option value="5">5 Pages</option>
+            </select>
+          </div>
+        </div>
+        <div class="creator-bar-actions">
+          <button id="btn-quick-roll-seed" class="btn btn-ghost" type="button" title="Roll a random comic book idea">
+            🎲 Idea
+          </button>
+          <button id="btn-quick-create-comic" class="btn btn-primary" type="button" title="Create a brand-new multi-page comic book with AI story &amp; artwork">
+            ⚡ Create Comic Book
+          </button>
+          <div class="creator-divider"></div>
+          <button id="btn-generate-page-art" class="btn btn-accent" type="button" title="Generate fresh AI artwork on the fly for all panels on this page">
+            🎨 Generate Page AI Art
+          </button>
+          <button id="btn-generate-book-art" class="btn btn-secondary" type="button" title="Generate fresh AI artwork across every page of the active comic book">
+            ✨ Generate All Comic Art
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage Navigation Bar: Page Tabs, Active Issue Info & Canvas Zoom -->
+      <div class="zen-stage-bar">
+        <div class="page-tabs-group">
+          <span class="stage-issue-title" id="stage-issue-title">Loading Issue...</span>
+          <div id="page-tabs-container" class="page-tabs"></div>
+          <button id="btn-add-page" class="btn-mini btn-add-page" type="button" title="Append a new comic page with generated AI panel art">+ Add Page</button>
+        </div>
+
+        <div class="stage-right-controls">
+          <span id="engine-status-pill" class="engine-pill" title="Active Script &amp; Art Engine">⚡ Ghibli AI Engine Ready</span>
+          <div class="zoom-controls" role="group" aria-label="Canvas Zoom">
+            <button class="zoom-btn" type="button" data-zoom="0.88">88%</button>
+            <button class="zoom-btn active" type="button" data-zoom="1">100%</button>
+            <button class="zoom-btn" type="button" data-zoom="1.12">112%</button>
+          </div>
+          <button id="btn-stage-panel-art" class="btn-mini btn-accent-mini" type="button" title="Generate new AI artwork for the selected panel">
+            ✨ New Panel #1 Art
+          </button>
+          <button id="btn-toggle-inspector" class="btn-mini btn-edit-panel" type="button">
+            🎨 Edit Panel #1
+          </button>
+        </div>
+      </div>
+
+      <!-- Generous Studio Backdrop & High-Resolution Interactive Comic Page Canvas -->
+      <div class="canvas-scroll-wrap" id="canvas-scroll-wrap">
+        <div id="comic-page-frame" class="comic-page-frame">
+          <header class="comic-page-header">
+            <div class="cp-series" id="cp-header-left">THE SKY PIRATES OF LAPUTA'S HORIZON • ISSUE #1</div>
+            <div class="cp-badge" id="cp-header-right">PAGE 1 • STUDIO GHIBLI GOUACHE</div>
+          </header>
+          <div id="comic-page-canvas" class="comic-page-canvas" aria-label="Interactive Comic Page Canvas">
+            <!-- Painted Studio Ghibli panels, draggable speech balloons & SFX rendered here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Floating Bottom Dock: One-Click Balloons & Dramatic SFX Stamps -->
+      <div class="floating-bottom-dock">
+        <div class="dock-section balloon-tools">
+          <span class="dock-label">💬 Balloon:</span>
+          <button class="btn-chip" type="button" data-add-bubble="speech">💬 Speech</button>
+          <button class="btn-chip" type="button" data-add-bubble="thought">💭 Thought</button>
+          <button class="btn-chip" type="button" data-add-bubble="caption">📜 Narrator</button>
+          <button class="btn-chip" type="button" data-add-bubble="scream">💥 Scream</button>
+          <button class="btn-chip" type="button" data-add-bubble="radio">📻 Radio</button>
+        </div>
+        <div class="dock-divider"></div>
+        <div class="dock-section sfx-stamp-tools" id="sfx-stamp-bar">
+          <span class="dock-label">⚡ SFX:</span>
+          <!-- Populated from /api/catalog sfx_presets -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contextual Right Slide-Over Panel Editor Drawer (Hidden until a panel or Director's Cut is clicked) -->
+    <aside id="panel-editor-drawer" class="panel-editor-drawer closed" aria-label="Panel Editor Drawer">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="inspector-panel-title">🎨 Panel #1 Director</h2>
+          <p class="drawer-sub">Customize camera, prompt &amp; generate AI panel artwork</p>
+        </div>
+        <div class="drawer-header-actions">
+          <button id="btn-reroll-panel" class="btn-mini btn-accent-mini" type="button" title="Re-roll camera, scene &amp; dialogue for this panel">
+            🎲 Re-Roll Beat
+          </button>
+          <button id="btn-close-drawer" class="btn-close" type="button" aria-label="Close Panel Editor">✕</button>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Panel Composition Section -->
+        <section class="drawer-card">
+          <h3 class="section-heading">📷 Camera &amp; Painted Scene</h3>
+          <div class="field-grid-2">
+            <div>
+              <label class="field-label" for="insp-camera">Camera Framing</label>
+              <select id="insp-camera" class="select-input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="insp-setting">Painted Scene Setting</label>
+              <select id="insp-setting" class="select-input"></select>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div>
+              <label class="field-label" for="insp-mood">Atmospheric Lighting</label>
+              <select id="insp-mood" class="select-input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="insp-pose">Action / Story Beat</label>
+              <select id="insp-pose" class="select-input"></select>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div>
+              <label class="field-label" for="insp-primary-char">Lead Character</label>
+              <select id="insp-primary-char" class="select-input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="insp-secondary-char">Companion / Rival</label>
+              <select id="insp-secondary-char" class="select-input"></select>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div>
+              <label class="field-label" for="insp-expression">Character Expression</label>
+              <select id="insp-expression" class="select-input"></select>
+            </div>
+            <div class="checkbox-field-wrap">
+              <label class="checkbox-label">
+                <input id="insp-speed-lines" type="checkbox" />
+                <span>Action Speed-Lines</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="field-label" for="insp-halftone">
+            Screentone / Halftone Texture: <span id="halftone-val-label">12%</span>
+          </label>
+          <input id="insp-halftone" class="range-input" type="range" min="0" max="100" value="12" />
+
+          <label class="field-label" for="insp-scene-desc">Panel AI Art Prompt &amp; Script Beat</label>
+          <textarea id="insp-scene-desc" class="textarea-input" rows="2" placeholder="Describe the visual scene to synthesize for this panel..."></textarea>
+
+          <div class="btn-row-2" style="margin-top:10px;">
+            <button id="btn-apply-panel" class="btn btn-primary" type="button" style="justify-content:center;">
+              🎨 Apply Settings
+            </button>
+            <button id="btn-generate-panel-art" class="btn btn-accent" type="button" style="justify-content:center;" title="Generate brand-new AI artwork for this panel using the prompt above">
+              ✨ Generate New AI Art
+            </button>
+          </div>
+        </section>
+
+        <!-- Dialogue Balloon Editor Section -->
+        <section class="drawer-card">
+          <div class="card-header-row">
+            <h3 class="section-heading">💬 Dialogue &amp; Lettering</h3>
+            <span class="hint-tag">Drag balloons on canvas</span>
+          </div>
+
+          <div id="inspector-bubble-list" class="bubble-chip-list"></div>
+
+          <div id="bubble-editor-form" class="bubble-editor-form">
+            <div class="field-grid-2">
+              <div>
+                <label class="field-label" for="bub-type">Balloon Style</label>
+                <select id="bub-type" class="select-input">
+                  <option value="speech">💬 Speech Bubble</option>
+                  <option value="thought">💭 Thought Cloud</option>
+                  <option value="caption">📜 Narrator Caption</option>
+                  <option value="scream">💥 Scream Burst</option>
+                  <option value="radio">📻 Radio / Telepathy</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="bub-tail">Tail Direction</label>
+                <select id="bub-tail" class="select-input">
+                  <option value="bottom">Bottom Pointer</option>
+                  <option value="left">Left Pointer</option>
+                  <option value="right">Right Pointer</option>
+                  <option value="none">No Tail (Box)</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="field-label" for="bub-speaker">Speaker Name</label>
+            <input id="bub-speaker" class="text-input" type="text" placeholder="e.g., Captain Aria" />
+
+            <label class="field-label" for="bub-text">Dialogue / Narration Copy</label>
+            <textarea id="bub-text" class="textarea-input" rows="2" placeholder="Enter comic dialogue..."></textarea>
+
+            <div class="field-grid-2">
+              <div>
+                <label class="field-label" for="bub-x">X Position (%)</label>
+                <input id="bub-x" class="text-input" type="number" min="4" max="95" step="1" value="30" />
+              </div>
+              <div>
+                <label class="field-label" for="bub-y">Y Position (%)</label>
+                <input id="bub-y" class="text-input" type="number" min="4" max="92" step="1" value="22" />
+              </div>
+            </div>
+
+            <div class="btn-row-2">
+              <button id="btn-save-bubble" class="btn btn-secondary" type="button">💾 Save Balloon</button>
+              <button id="btn-delete-bubble" class="btn btn-danger" type="button">🗑️ Delete</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active SFX Stamps Section -->
+        <section class="drawer-card">
+          <h3 class="section-heading">⚡ Active SFX Stamps</h3>
+          <div id="inspector-sfx-list" class="sfx-chip-list"></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal 1: AI Story Generator & Comic Issue Rack -->
+  <div id="story-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="story-modal-title">✨ AI Story Generator &amp; Comic Issue Rack</h2>
+          <p class="modal-sub">Forge a new Studio Ghibli or Manga issue from any premise, or switch between saved issues</p>
+        </div>
+        <button id="btn-close-story-modal" class="btn-close" type="button" aria-label="Close Story Generator">✕</button>
+      </div>
+
+      <div class="modal-split-grid">
+        <!-- Left column: Forge New Issue -->
+        <div class="modal-col">
+          <div class="card-header-row">
+            <h3 class="section-heading">🎬 Multi-Agent Script Director</h3>
+            <button id="btn-roll-seed" class="btn-mini" type="button">🎲 Roll Idea</button>
+          </div>
+
+          <label class="field-label" for="director-title">Comic Issue Title</label>
+          <input id="director-title" class="text-input" type="text" value="THE SKY PIRATES OF LAPUTA'S HORIZON" />
+
+          <label class="field-label" for="director-premise">Story Premise / Script Beats</label>
+          <textarea id="director-premise" class="textarea-input" rows="3">Captain Aria and Milo the Alchemist steer their cloud-corvette through towering cumulus thunderheads to reach a forgotten clockwork sky island before the Iron Fleet claims its ancient forest heart.</textarea>
+
+          <div class="field-grid-2">
+            <div>
+              <label class="field-label" for="director-style">Art Style</label>
+              <select id="director-style" class="select-input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="director-layout">Page Layout</label>
+              <select id="director-layout" class="select-input"></select>
+            </div>
+          </div>
+
+          <label class="field-label" for="director-page-count">Comic Book Page Count</label>
+          <select id="director-page-count" class="select-input">
+            <option value="1">1 Page (Single Issue Splash)</option>
+            <option value="2" selected>2 Pages (Standard Double Spread)</option>
+            <option value="3">3 Pages (Three-Act Story Arc)</option>
+            <option value="4">4 Pages (Full Comic Chapter)</option>
+            <option value="5">5 Pages (Deluxe Graphic Novel Issue)</option>
+          </select>
+
+          <label class="field-label">Select Character Cast</label>
+          <div id="director-cast-list" class="cast-picker-grid"></div>
+
+          <div class="btn-row-2" style="margin-top:12px;">
+            <button id="btn-forge-issue" class="btn btn-forge-full" style="margin-top:0;" type="button">
+              ⚡ Forge New Comic Issue
+            </button>
+            <button id="btn-random-issue" class="btn btn-accent" type="button" title="Roll a random premise and immediately forge">
+              🎲 Surprise Me
+            </button>
+          </div>
+        </div>
+
+        <!-- Right column: Saved Comic Issue Rack -->
+        <div class="modal-col">
+          <div class="card-header-row">
+            <h3 class="section-heading">📚 Saved Comic Issue Library</h3>
+            <span id="issue-count-badge" class="pill-badge">4 Issues</span>
+          </div>
+          <div id="issue-rack-list" class="issue-rack-list" role="list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Studio Ghibli Cast & Painted Character Portraits -->
+  <div id="cast-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cast-modal-title">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="cast-modal-title">🎭 Studio Ghibli Cast &amp; Character Sheet DNA</h2>
+          <p class="modal-sub">Hand-painted Studio Ghibli character portraits &amp; visual continuity profiles</p>
+        </div>
+        <button id="btn-close-cast-modal" class="btn-close" type="button" aria-label="Close Cast Modal">✕</button>
+      </div>
+      <div id="cast-portrait-grid" class="cast-portrait-grid">
+        <!-- Populated with high-res painted character cards -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: AI Engine Settings -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">⚙️ PanelForge AI &amp; Studio Engine Settings</h2>
+        <button id="btn-close-settings" class="btn-close" type="button" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">
+          PanelForge runs 100% offline out-of-the-box with bundled high-resolution Studio Ghibli hand-painted artwork and multi-style artistic post-processing, and automatically upgrades script dialogue via local <strong>Ollama</strong> or cloud LLMs when configured.
+        </p>
+
+        <label class="field-label" for="set-provider">AI Script Director Provider</label>
+        <select id="set-provider" class="select-input">
+          <option value="auto">Auto-Detect (Local Ghibli Engine + Ollama / API Keys)</option>
+          <option value="local">100% Offline Studio Ghibli Comic Engine</option>
+          <option value="ollama">Local Ollama (llama3.2:3b)</option>
+          <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+          <option value="openai">OpenAI (gpt-4o-mini)</option>
+        </select>
+
+        <div class="field-grid-2">
+          <div>
+            <label class="field-label" for="set-ollama-url">Ollama Endpoint URL</label>
+            <input id="set-ollama-url" class="text-input" type="text" value="http://127.0.0.1:11434" />
+          </div>
+          <div>
+            <label class="field-label" for="set-ollama-model">Ollama Model</label>
+            <input id="set-ollama-model" class="text-input" type="text" value="llama3.2:3b" />
+          </div>
+        </div>
+
+        <div class="field-grid-2">
+          <div>
+            <label class="field-label" for="set-gemini-key">Gemini API Key (Optional)</label>
+            <input id="set-gemini-key" class="text-input" type="password" placeholder="AIza..." />
+          </div>
+          <div>
+            <label class="field-label" for="set-openai-key">OpenAI API Key (Optional)</label>
+            <input id="set-openai-key" class="text-input" type="password" placeholder="sk-..." />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="btn btn-primary" type="button">💾 Save Studio Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Status Notification -->
+  <div id="studio-toast" class="studio-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
