@@ -6,8 +6,8 @@ import shutil
 from pathlib import Path
 from PIL import Image
 
-BRAIN_DIR = Path("/usr/local/google/home/morrisette/.gemini/jetski/brain/df3f36c8-5785-42fe-8240-0622b1c82e9d")
-OUT_DIR = Path("/usr/local/google/home/morrisette/.gemini/jetski/scratch/panelforge/panelforge/static/assets/ghibli")
+BRAIN_DIR = Path("~/.gemini/jetski/brain/df3f36c8-5785-42fe-8240-0622b1c82e9d")
+OUT_DIR = Path("~/projects/panelforge/panelforge/static/assets/ghibli")
 
 
 def slice_grid_2x2(

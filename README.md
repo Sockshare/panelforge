@@ -33,7 +33,7 @@
 ## 🚀 Quick Start
 
 ```bash
-cd /usr/local/google/home/morrisette/.gemini/jetski/scratch/panelforge
+cd ~/projects/panelforge
 chmod +x run.sh
 ./run.sh
 ```
