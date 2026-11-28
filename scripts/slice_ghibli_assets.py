@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 from PIL import Image
 
-BRAIN_DIR = Path("~/.gemini/jetski/brain/df3f36c8-5785-42fe-8240-0622b1c82e9d")
-OUT_DIR = Path("~/projects/panelforge/panelforge/static/assets/ghibli")
+BRAIN_DIR = Path(os.environ.get("PANELFORGE_ASSET_SOURCE_DIR", "./assets_source"))
+OUT_DIR = Path(os.environ.get("PANELFORGE_ASSET_OUT_DIR", "./panelforge/static/assets/ghibli"))
 
 
 def slice_grid_2x2(
